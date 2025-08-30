@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Добро пожаловать, {{ user.username }}!</h2>
+<p>Это ваша личная страница профиля.</p>
+
+<h3>История заказов</h3>
+{% if orders %}
+    <ul class="list-group">
+        {% for order in orders %}
+        <li class="list-group-item">
+            <strong>Заказ №{{ order.id }}</strong> — {{ order.created|date:"d.m.Y H:i" }} —
+            <span>{{ order.status.name }}</span> —
+            <strong>{{ order.total_price|floatformat:2 }} сом</strong>   </div>
+                    <div>
+                        <span class="badge bg-info text-dark">{{ order.status.name }}</span>
+                    </div>
+                </div>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Количество</th>
+                            <th>Цена за шт.</th>
+                            <th>Итого</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.productinorder_set.all %}
+                        <tr>
+                            <td>{{ item.my_product.name }}</td>
+                            <td>{{ item.count }}</td>
+                            <td>{{ item.price_per_item|floatformat:2 }} сом</td>
+                            <td>{{ item.total_price|floatformat:2 }} сом</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="text-end">
+                    <strong>Итого по заказу: {{ order.total_price|floatformat:2 }} сом</strong>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            У вас пока нет оформленных заказов.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

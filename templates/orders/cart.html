@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Корзина
+{% endblock %}
+
+{% block content %}
+<h2>Корзина</h2>
+
+<div id="cart-list">
+  <!-- Здесь динамически подгружаются товары -->
+  {% include 'orders/cart_item.html' %}
+</div>
+
+<h3>Итого: {{ total_price|floatformat:2 }} сом</h3>
+
+<a href="{% url 'checkout' %}" class="btn btn-primary" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #e74c3c; color: white; border-radius: 5px; text-decoration: none;">Оформить заказ</a>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/main.js' %}"></script>
+{% endblock %}

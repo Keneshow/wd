@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}История заказов{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">История заказов</h2>
+
+    {% if orders %}
+        <div class="list-group">
+            {% for order in orders %}
+            <div class="list-group-item mb-3 p-4 border rounded">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>Заказ №{{ order.id }}</strong> — {{ order.created|date:"d.m.Y H:i" }}
+                    </div>
+                    <div>
+                        <span class="badge bg-info text-dark">{{ order.status.name }}</span>
+                    </div>
+                </div>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Количество</th>
+                            <th>Цена за шт.</th>
+                            <th>Итого</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.productinorder_set.all %}
+                        <tr>
+                            <td>{{ item.my_product.name }}</td>
+                            <td>{{ item.count }}</td>
+                            <td>{{ item.price_per_item|floatformat:2 }} сом</td>
+                            <td>{{ item.total_price|floatformat:2 }} сом</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="text-end">
+                    <strong>Итого по заказу: {{ order.total_price|floatformat:2 }} сом</strong>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            У вас пока нет оформленных заказов.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

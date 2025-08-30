@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+</head>
+<body>
+
+    <div class="general-container">
+        <div class="container top-container">
+            <div class="row">
+                <div class="col-lg-8 col-lg-offset-2">
+                    <h1 class="title">Наш магазин скоро откроется</h1>
+                    <h1 class="title">Оставляйте ваш имейл</h1>
+                    <div>
+                        <form action="" method="post" class="form-inline text-center" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="id_email" style="margin-right: 5px;">Ваш имейл:</label>
+                                <input type="text" id="id_email" name="{{ form.email.html_name }}" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="id_name" style="margin-right: 5px;">Ваше имя:</label>
+                                <input type="text" id="id_name" name="{{ form.name.html_name }}" class="form-control">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

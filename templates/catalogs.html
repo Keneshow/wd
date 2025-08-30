@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if selected_category %}
+        {{ selected_category.name }} — Категория
+    {% else %}
+        Каталог товаров
+    {% endif %}
+{% endblock %}
+
+{% block breadcrumb_title %}
+    {% if selected_category %}
+        {{ selected_category.name }}
+    {% else %}
+        Каталог
+    {% endif %}
+{% endblock %}
+
+{% block breadcrumb_path %}
+    {% if selected_category %}
+        {{ selected_category.name }}
+    {% else %}
+        Все товары
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    {% if selected_category %}
+        <h2>Товары в категории: {{ selected_category.name }}</h2>
+    {% else %}
+        <h2>Все товары</h2>
+    {% endif %}
+
+    <div class="row">
+        {% for product in products %}
+            <div class="product col-md-4">
+                <div class="product-img">
+                    <img src="{{ product.first_image_url }}" alt="{{ product.name }}">
+                    <div class="product-label">
+                        {% if product.discount %}
+                            <span class="sale">-{{ product.discount }}%</span>
+                        {% endif %}
+                        <span class="new">NEW</span>
+                    </div>
+                </div>
+                <div class="product-body">
+                    <p class="product-category">
+                        <a href="{% url 'store_by_category' category_slug=product.category.slug %}">{{ product.category.name }}</a>
+                    </p>
+                    <h3 class="product-name">
+                        <a href="{% url 'product_detail' pk=product.pk %}">{{ product.name }}</a>
+                    </h3>
+                    <h4 class="product-price">
+                        {{ product.price }} сом
+                        {% if product.old_price %}
+                            <del class="product-old-price">{{ product.old_price }} сом</del>
+                        {% endif %}
+                    </h4>
+                    <div class="product-rating">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= product.rating %}
+                                <i class="fa fa-star"></i>
+                            {% else %}
+                                <i class="fa fa-star-o"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class="product-btns">
+                        <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
+                        <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
+                        <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
+                    </div>
+                </div>
+                <div class="add-to-cart">
+                    <button type="button" onclick="addToCart({{ product.id }})" data-id="{{ product.id }}">
+                        <i class="fa fa-shopping-cart"></i> Добавить в корзину
+                    </button>
+                </div>
+            </div>
+        {% empty %}
+            <p>Нет товаров в этой категории.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

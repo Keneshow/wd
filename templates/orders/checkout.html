@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    {% if order and order.productinorder_set.exists %}
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="row">
+            <!-- Блок оформления -->
+            <div class="col-md-7">
+                <div class="billing-details">
+                    <div class="section-title">
+                        <h3 class="title">Адрес плательщика</h3>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.phone.label_tag }}
+                        {{ form.phone }}
+                        {% if form.phone.errors %}
+                            <div class="text-danger">{{ form.phone.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.address.label_tag }}
+                        {{ form.address }}
+                        {% if form.address.errors %}
+                            <div class="text-danger">{{ form.address.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.comments.label_tag }}
+                        {{ form.comments }}
+                        {% if form.comments.errors %}
+                            <div class="text-danger">{{ form.comments.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сводка заказа -->
+            <div class="col-md-5 order-details">
+                <div class="section-title text-center">
+                    <h3 class="title">Ваш заказ</h3>
+                </div>
+                <div class="order-summary">
+                    <div class="order-col">
+                        <div><strong>Товар</strong></div>
+                        <div><strong>Итого</strong></div>
+                    </div>
+                    {% for item in order.productinorder_set.all %}
+                        <div class="order-col">
+                            <div>{{ item.count }} × {{ item.my_product.name }}</div>
+                            <div>
+                                {{ item.count }} × {{ item.my_product.price|floatformat:2 }} =
+                                {{ item.count|floatformat:0|floatformat:"2"|floatformat:2|add:"0"|floatformat:2 }} сом
+                                <!-- Если у модели ProductInOrder есть свойство total_price, лучше использовать его -->
+                                <!-- Например: {{ item.total_price|floatformat:2 }} сом -->
+                            </div>
+                        </div>
+                    {% endfor %}
+                    <div class="order-col">
+                        <div><strong>Итого</strong></div>
+                        <div><strong class="order-total">{{ total_price|floatformat:2 }} сом</strong></div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block mt-4">Оформить заказ</button>
+            </div>
+        </div>
+    </form>
+    {% else %}
+        <div class="alert alert-warning text-center">
+            Ваша корзина пуста. <a href="{% url 'cart_view' %}">Перейти в корзину</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
